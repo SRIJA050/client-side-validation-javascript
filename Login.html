@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            /* Gradient Background */
+            background: linear-gradient(135deg, #667eea, #764ba2);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #5a67d8;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            text-align: left;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="login-box">
+    <form onsubmit="return validateLogin()">
+        <h2>Login</h2>
+
+        <input type="email" id="loginEmail" placeholder="Email">
+        <div id="loginEmailError" class="error"></div>
+
+        <input type="password" id="loginPassword" placeholder="Password">
+        <div id="loginPassError" class="error"></div>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<script>
+function validateLogin() {
+
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value.trim();
+    let valid = true;
+
+    document.getElementById("loginEmailError").innerHTML = "";
+    document.getElementById("loginPassError").innerHTML = "";
+
+    if (email === "") {
+        document.getElementById("loginEmailError").innerHTML = "Email required";
+        valid = false;
+    }
+
+    if (password === "") {
+        document.getElementById("loginPassError").innerHTML = "Password required";
+        valid = false;
+    }
+
+    if(valid) {
+        alert("Login Successful!");
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+
+            /* Gradient Background */
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card p-4">
+    <h3>Book Ticket</h3>
+
+    <form onsubmit="return validateTicket()">
+
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" id="tname" class="form-control">
+            <div class="text-danger" id="tnameError"></div>
+        </div>
+
+        <div class="mb-3">
+            <label>Destination</label>
+            <input type="text" id="destination" class="form-control">
+            <div class="text-danger" id="destError"></div>
+        </div>
+
+        <div class="mb-3">
+            <label>Date</label>
+            <input type="date" id="date" class="form-control">
+            <div class="text-danger" id="dateError"></div>
+        </div>
+
+        <div class="mb-3">
+            <label>Number of Tickets</label>
+            <input type="number" id="tickets" class="form-control">
+            <div class="text-danger" id="ticketError"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Book</button>
+    </form>
+</div>
+
+<script>
+function validateTicket() {
+
+    let name = document.getElementById("tname").value.trim();
+    let destination = document.getElementById("destination").value.trim();
+    let date = document.getElementById("date").value;
+    let tickets = document.getElementById("tickets").value;
+
+    let valid = true;
+
+    document.getElementById("tnameError").innerHTML = "";
+    document.getElementById("destError").innerHTML = "";
+    document.getElementById("dateError").innerHTML = "";
+    document.getElementById("ticketError").innerHTML = "";
+
+    if (name === "") {
+        document.getElementById("tnameError").innerHTML = "Name required";
+        valid = false;
+    }
+
+    if (destination === "") {
+        document.getElementById("destError").innerHTML = "Destination required";
+        valid = false;
+    }
+
+    if (date === "") {
+        document.getElementById("dateError").innerHTML = "Select date";
+        valid = false;
+    }
+
+    if (tickets <= 0) {
+        document.getElementById("ticketError").innerHTML = "Enter valid ticket count";
+        valid = false;
+    }
+
+    if(valid){
+        alert("Ticket Booked Successfully!");
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
